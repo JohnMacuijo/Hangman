@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.canvas.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane
+    xmlns="http://javafx.com/javafx/17"
+    xmlns:fx="http://javafx.com/fxml/1"
+    fx:controller="GameController"
+    prefWidth="860"
+    prefHeight="660"
+    style="-fx-background-color: #0f0e17;"
+>
+
+    <!-- ══ TOP: Title ══════════════════════════════════════════════════════ -->
+    <top>
+        <VBox alignment="CENTER" style="-fx-padding: 24 0 10 0;">
+            <Label
+                text="HANGMAN"
+                style="
+                    -fx-font-family: 'Georgia';
+                    -fx-font-size: 52px;
+                    -fx-font-weight: bold;
+                    -fx-text-fill: #ff8906;
+                    -fx-effect: dropshadow(gaussian, rgba(255,137,6,0.55), 18, 0.4, 0, 0);
+                "
+            />
+            <Label
+                text="Guess the word before it's too late"
+                style="
+                    -fx-font-family: 'Arial';
+                    -fx-font-size: 12px;
+                    -fx-text-fill: #a7a9be;
+                    -fx-letter-spacing: 2;
+                "
+            />
+        </VBox>
+    </top>
+
+    <!-- ══ CENTER: Gallows + Word/Stats ════════════════════════════════════ -->
+    <center>
+        <HBox
+            style="
+                -fx-background-color: #1a1a2e;
+                -fx-border-color: rgba(255,255,255,0.08);
+                -fx-border-width: 1;
+                -fx-border-radius: 16;
+                -fx-background-radius: 16;
+                -fx-margin: 0 24 0 24;
+            "
+            BorderPane.margin="$insets"
+        >
+            <BorderPane.margin>
+                <Insets top="0" right="24" bottom="0" left="24"/>
+            </BorderPane.margin>
+
+            <!-- Left: Gallows Canvas -->
+            <VBox
+                alignment="CENTER"
+                minWidth="260"
+                style="
+                    -fx-background-color: #16213e;
+                    -fx-background-radius: 16 0 0 16;
+                    -fx-border-color: rgba(255,255,255,0.06);
+                    -fx-border-width: 0 1 0 0;
+                    -fx-padding: 10;
+                "
+            >
+                <Canvas fx:id="gallowsCanvas" width="240" height="260"/>
+            </VBox>
+
+            <!-- Right: Hint + Word + Danger + Status -->
+            <VBox
+                alignment="CENTER"
+                spacing="16"
+                HBox.hgrow="ALWAYS"
+                style="-fx-padding: 24 28 24 28;"
+            >
+
+                <!-- Hint badge -->
+                <HBox alignment="CENTER" spacing="6">
+                    <Label
+                        text="HINT:"
+                        style="
+                            -fx-font-family: 'Arial';
+                            -fx-font-size: 11px;
+                            -fx-text-fill: #a7a9be;
+                        "
+                    />
+                    <Label
+                        fx:id="hintLabel"
+                        text="..."
+                        style="
+                            -fx-font-family: 'Arial';
+                            -fx-font-size: 14px;
+                            -fx-font-weight: bold;
+                            -fx-text-fill: #ff8906;
+                        "
+                    />
+                </HBox>
+
+                <!-- Word tiles container -->
+                <HBox
+                    fx:id="wordBox"
+                    alignment="CENTER"
+                    spacing="6"
+                    minHeight="60"
+                />
+
+                <!-- Word length note -->
+                <Label
+                    fx:id="lengthLabel"
+                    text=""
+                    style="
+                        -fx-font-family: 'Arial';
+                        -fx-font-size: 11px;
+                        -fx-text-fill: #a7a9be;
+                    "
+                />
+
+                <!-- Danger bar -->
+                <VBox spacing="4" maxWidth="340" fillWidth="true">
+                    <HBox>
+                        <Label
+                            text="Danger"
+                            style="-fx-font-family: 'Arial'; -fx-font-size: 11px; -fx-text-fill: #a7a9be;"
+                        />
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label
+                            fx:id="attemptsLabel"
+                            text="6 attempts left"
+                            style="-fx-font-family: 'Arial'; -fx-font-size: 11px; -fx-text-fill: #a7a9be;"
+                        />
+                    </HBox>
+                    <StackPane
+                        style="
+                            -fx-background-color: rgba(255,255,255,0.08);
+                            -fx-background-radius: 6;
+                            -fx-min-height: 8;
+                            -fx-max-height: 8;
+                            -fx-pref-height: 8;
+                        "
+                        minWidth="200"
+                        maxWidth="340"
+                    >
+                        <StackPane.alignment>CENTER_LEFT</StackPane.alignment>
+                        <StackPane
+                            fx:id="dangerFill"
+                            minWidth="0"
+                            prefWidth="0"
+                            maxHeight="8"
+                            style="
+                                -fx-background-color: #22c55e;
+                                -fx-background-radius: 6;
+                            "
+                        >
+                            <StackPane.alignment>CENTER_LEFT</StackPane.alignment>
+                        </StackPane>
+                    </StackPane>
+                </VBox>
+
+                <!-- Status message -->
+                <Label
+                    fx:id="statusLabel"
+                    text=" "
+                    wrapText="true"
+                    maxWidth="340"
+                    alignment="CENTER"
+                    style="
+                        -fx-font-family: 'Arial';
+                        -fx-font-size: 15px;
+                        -fx-font-weight: bold;
+                        -fx-text-fill: #fffffe;
+                        -fx-background-color: transparent;
+                        -fx-padding: 8 16 8 16;
+                        -fx-background-radius: 10;
+                    "
+                />
+
+            </VBox>
+        </HBox>
+    </center>
+
+    <!-- ══ BOTTOM: Keyboard + Button ═══════════════════════════════════════ -->
+    <bottom>
+        <VBox
+            alignment="CENTER"
+            spacing="0"
+            style="-fx-padding: 18 24 20 24; -fx-background-color: #0f0e17;"
+        >
+            <!-- Row 1: Q-P -->
+            <HBox fx:id="keyRow1" alignment="CENTER" spacing="6" style="-fx-padding: 0 0 6 0;"/>
+            <!-- Row 2: A-L -->
+            <HBox fx:id="keyRow2" alignment="CENTER" spacing="6" style="-fx-padding: 0 0 6 0;"/>
+            <!-- Row 3: Z-M -->
+            <HBox fx:id="keyRow3" alignment="CENTER" spacing="6" style="-fx-padding: 0 0 14 0;"/>
+
+            <!-- New Game button -->
+            <Button
+                fx:id="newGameBtn"
+                text="▶  New Game"
+                onAction="#onNewGame"
+                style="
+                    -fx-background-color: #ff8906;
+                    -fx-text-fill: #0f0e17;
+                    -fx-font-family: 'Arial';
+                    -fx-font-size: 14px;
+                    -fx-font-weight: bold;
+                    -fx-background-radius: 12;
+                    -fx-padding: 10 32 10 32;
+                    -fx-cursor: hand;
+                    -fx-effect: dropshadow(gaussian, rgba(255,137,6,0.35), 10, 0.3, 0, 2);
+                "
+            />
+
+            <Label
+                text="Type on your keyboard to guess"
+                style="
+                    -fx-font-family: 'Arial';
+                    -fx-font-size: 11px;
+                    -fx-text-fill: rgba(167,169,190,0.5);
+                    -fx-padding: 6 0 0 0;
+                "
+            />
+        </VBox>
+    </bottom>
+
+</BorderPane>
